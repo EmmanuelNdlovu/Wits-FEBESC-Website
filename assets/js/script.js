@@ -237,7 +237,7 @@ const statsObserver = new IntersectionObserver((entries, observer) => {
 
             if (count >= target) {
 
-                stat.textContent = target >= 100 ? target + "+" : target;
+                stat.textContent = target + (stat.dataset.suffix || (target >= 100 ? "+" : ""));
                 return;
 
             }
@@ -480,17 +480,27 @@ const schoolData = {
         code: "SOAPSC",
         name: "School of Architecture & Planning",
         logo: "assets/images/Schools/SOAP.jpg",
+        avatars: {
+            male: "assets/images/avatars/soap-guide-male.webp",
+            female: "assets/images/avatars/soap-guide-female.webp"
+        },
+        location: "Wits Main Campus, John Moffat Building, Second Floor",
         history: "SOAPSC represents Architecture and Planning students in academic, transformation and student-life matters. It is one of the seven school councils that make up FEBESC and brings the school's priorities into faculty-wide discussions.",
         member: "Skhombiso Mdluli — 2025/26 SOAPSC Chairperson",
         febesc: "FEBESC role: Deputy Chairperson",
         social: "https://www.instagram.com/witssoapssc/"
     },
     civil: {
-        code: "CESC",
+        code: "CEESC",
         name: "School of Civil & Environmental Engineering",
         logo: "assets/images/Schools/Civil.jpg",
-        history: "CESC represents Civil and Environmental Engineering students and connects them with school and faculty leadership. Through FEBESC, the council participates in shared advocacy, academic support and faculty programmes.",
-        member: "John Longwe — 2025/26 CESC Chairperson",
+        avatars: {
+            male: "assets/images/avatars/civil-guide-male.webp",
+            female: "assets/images/avatars/civil-guide-female.webp"
+        },
+        location: "Wits Main Campus, Hillman Building",
+        history: "CEESC represents Civil and Environmental Engineering students and connects them with school and faculty leadership. Through FEBESC, the council participates in shared advocacy, academic support and faculty programmes.",
+        member: "John Longwe — 2025/26 CEESC Chairperson",
         febesc: "FEBESC role: Secretary",
         social: "https://www.instagram.com/witscivils/"
     },
@@ -498,6 +508,11 @@ const schoolData = {
         code: "CHEMETSC",
         name: "School of Chemical & Metallurgical Engineering",
         logo: "assets/images/Schools/CHMT.jpg",
+        avatars: {
+            male: "assets/images/avatars/chemet-guide-male.webp",
+            female: "assets/images/avatars/chemet-guide-female.webp"
+        },
+        location: "Wits Main Campus, Richard Ward Building",
         history: "CHEMETSC serves Chemical and Metallurgical Engineering students, raising school-specific academic and student concerns. Its chairperson also helps coordinate student representation across all seven FEBE schools.",
         member: "Welile Dlamini — 2025/26 CHEMETSC Chairperson",
         febesc: "FEBESC role: Academic Officer",
@@ -507,6 +522,11 @@ const schoolData = {
         code: "CEMSC",
         name: "School of Construction Economics & Management",
         logo: "assets/images/Schools/CEM.jpg",
+        avatars: {
+            male: "assets/images/avatars/cem-guide-male.webp",
+            female: "assets/images/avatars/cem-guide-female.webp"
+        },
+        location: "Wits Main Campus, New John Moffat Building",
         history: "CEMSC represents students in Construction Economics and Management. The council contributes the school's voice to FEBESC while supporting inclusion, student development and engagement within the school.",
         member: "Orediretse Sekgaile — 2025/26 CEMSC Chairperson",
         febesc: "FEBESC role: Gender & Transformation Officer",
@@ -516,6 +536,11 @@ const schoolData = {
         code: "EIESC",
         name: "School of Electrical & Information Engineering",
         logo: "assets/images/Schools/EIE.png",
+        avatars: {
+            male: "assets/images/avatars/eie-guide-male.webp",
+            female: "assets/images/avatars/eie-guide-female.webp"
+        },
+        location: "Wits Main Campus, ARM Building, Lower Ground, ARM3",
         history: "EIESC represents Electrical and Information Engineering students, working at school level and within FEBESC. It supports communication, student advocacy and opportunities that connect learning, leadership and industry.",
         member: "Sergio Lephadi — 2025/26 EIESC Chairperson",
         febesc: "FEBESC role: Treasurer",
@@ -525,6 +550,11 @@ const schoolData = {
         code: "MIASC",
         name: "School of Mechanical, Industrial & Aeronautical Engineering",
         logo: "assets/images/Schools/MIA.jpg",
+        avatars: {
+            male: "assets/images/avatars/mia-guide-male.webp",
+            female: "assets/images/avatars/mia-guide-female.webp"
+        },
+        location: "Wits Main Campus, South-West Engineering Building, First Floor",
         history: "MIASC represents Mechanical, Industrial and Aeronautical Engineering students. Its school-level mandate feeds into FEBESC's wider work in advocacy, faculty engagement and student development.",
         member: "Khanyisani Mthimkhulu — 2025/26 MIASC Chairperson",
         febesc: "FEBESC role: Chairperson",
@@ -534,6 +564,11 @@ const schoolData = {
         code: "MESC",
         name: "School of Mining Engineering",
         logo: "assets/images/Schools/Mining.jpg",
+        avatars: {
+            male: "assets/images/avatars/mining-guide-male.webp",
+            female: "assets/images/avatars/mining-guide-female.webp"
+        },
+        location: "Wits Main Campus, ARM Building, Second Floor",
         history: "MESC represents Mining Engineering students and provides a direct link between its student community, school leadership and FEBESC. The council takes part in faculty-wide coordination and student support.",
         member: "Nkosing'bonelele Ntshangase — 2025/26 MESC Chairperson",
         febesc: "FEBESC role: Deputy Secretary",
@@ -555,7 +590,26 @@ const schoolSchedules = {
         { month: "September", title: "Faculty Sports Day", description: "School participation in a faculty-wide programme promoting teamwork and community." },
         { month: "November", title: "Academic Dinner", description: "Recognises academic effort and closes the year by celebrating the SoAP student community." }
     ],
-    civil: [],
+    civil: [
+        { month: "March", title: "Civil Connect Drive", description: "A social-media engagement drive connecting CEESC with more Civil and Environmental Engineering students." },
+        { month: "February", title: "Welcome Day", description: "A three-day welcome programme introducing first- and second-year students to Hillman and their school community." },
+        { month: "Block 2", title: "Games Night", description: "A joint Civil and CHEMET social event building student connection through games and friendly competition." },
+        { month: "Block 3", title: "Closing Party - Civil Braai", description: "A closing social that strengthens peer bonding and interaction across the school." },
+        { month: "Block 1", title: "Subcommittee Team Building", description: "A team-building session helping the subcommittee work collaboratively and understand its responsibilities." },
+        { month: "Every Semester", title: "Site Visit", description: "Practical industry exposure connecting classroom learning with civil engineering projects and workplaces." },
+        { month: "Blocks 1-3", title: "Industry Panel Discussion Series", description: "Industry conversations giving students insight into professional pathways, practice and expectations." },
+        { month: "End of Block 1", title: "Academic and Mental Health Talk", description: "An academic-support and wellbeing conversation before a demanding period of the semester." },
+        { month: "Blocks 2-3 / June", title: "Community Outreach", description: "Community-focused volunteering and service initiatives, including activity during the June vacation." },
+        { month: "Continuous", title: "Pad Drive", description: "An ongoing collection and support initiative improving access to essential menstrual products." },
+        { month: "February-November", title: "Study Hub", description: "A year-long collaborative academic space supporting study, peer learning and preparation." },
+        { month: "January", title: "Council Regalia", description: "Council-branded clothing supporting visibility, identity and accessibility of student representatives." },
+        { month: "Every Wednesday", title: "Civil Wednesday", description: "A recurring school-community activation strengthening Civil identity and student participation." },
+        { month: "Before June & November Exams", title: "Success Kit", description: "Exam-period academic and wellbeing resources helping students prepare for assessments." },
+        { month: "End of Block 2", title: "School Regalia", description: "School-branded merchandise promoting pride and belonging among Civil students." },
+        { month: "Blocks 2-3", title: "Mental Wellness Campaign", description: "A student wellbeing campaign encouraging support-seeking, healthy habits and open conversation." },
+        { month: "Every Semester", title: "Alumni Events", description: "Engagements connecting current students with Civil alumni, their experiences and professional networks." },
+        { month: "As Needed", title: "Peer Assistance and Senior Tutoring", description: "Senior-student academic assistance offered when learners need clarification on difficult concepts." }
+    ],
     chmt: [
         { month: "Semester 1 - Week 1", title: "Welcome Days", description: "Two consecutive onboarding events: one for first- and second-year students and one for third- and fourth-year students." },
         { month: "Semester 1 - Weekly", title: "Bonded Minds Sessions", description: "Collaborative evening learning sessions, primarily for first years but open to all years, building peer learning and mentorship." },
@@ -604,7 +658,7 @@ const schoolSchedules = {
         { month: "All Year", title: "Grad Ready Programme", description: "Ongoing industry-readiness programme exposing students to professional pathways, workplace expectations and possible careers after graduation." }
     ],
     mia: [
-        { month: "January", title: "Coding Bootcamp", description: "A three-day practical series refreshing MATLAB and introducing additional programming skills relevant to Mechatronics." },
+        { month: "October-December", title: "The Math & Science Buddy Programme", description: "Helps excluded university students fulfil tutoring requirements for readmission by connecting them with high schools and learners who need tutoring." },
         { month: "July", title: "CAD Bootcamp", description: "A three-day practical workshop reinforcing core computer-aided design principles." },
         { month: "July-October", title: "ADU Dynamics Practical Sessions", description: "Bi-weekly guided sessions strengthening applied mechanics understanding." },
         { month: "May-August", title: "Industry Insight Series", description: "Office talks, site visits and life-after-university sessions with engineers, alumni and professional partners." },
@@ -632,6 +686,22 @@ document.querySelectorAll(".school-card[data-school]").forEach(card => {
         document.getElementById("school-dialog-history").textContent = school.history;
         document.getElementById("school-dialog-member").innerHTML = `<strong>${school.member}</strong>`;
         document.getElementById("school-dialog-febesc").textContent = school.febesc;
+
+        const guide = document.getElementById("school-guide");
+        const maleGuide = document.getElementById("school-guide-avatar-male");
+        const femaleGuide = document.getElementById("school-guide-avatar-female");
+        maleGuide.src = school.avatars.male;
+        maleGuide.alt = `Male animated cartoon campus guide for ${school.code}`;
+        femaleGuide.src = school.avatars.female;
+        femaleGuide.alt = `Female animated cartoon campus guide for ${school.code}`;
+        document.getElementById("school-guide-greeting").textContent = `Hi! We are your ${school.code} campus guides.`;
+        document.getElementById("school-guide-message").textContent = school.location.includes("confirmed")
+            ? "This council's office details have not been confirmed yet. Follow the council for the latest directions."
+            : `You can find the ${school.code} office here:`;
+        document.getElementById("school-guide-location").textContent = school.location;
+        guide.classList.remove("is-speaking");
+        void guide.offsetWidth;
+        guide.classList.add("is-speaking");
 
         const eventsContainer = document.getElementById("school-dialog-events");
         if (school.events.length) {
