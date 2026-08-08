@@ -369,6 +369,106 @@ const deadlineAlertClose = document.querySelector(".deadline-alert-close");
 
 if (deadlineAlert && deadlineAlertClose) {
     deadlineAlertClose.addEventListener("click", () => deadlineAlert.remove());
+
+    const bursaryMonthNumbers = {
+        jan: 0,
+        january: 0,
+        feb: 1,
+        february: 1,
+        mar: 2,
+        march: 2,
+        apr: 3,
+        april: 3,
+        may: 4,
+        jun: 5,
+        june: 5,
+        jul: 6,
+        july: 6,
+        aug: 7,
+        august: 7,
+        sep: 8,
+        sept: 8,
+        september: 8,
+        oct: 9,
+        october: 9,
+        nov: 10,
+        november: 10,
+        dec: 11,
+        december: 11
+    };
+
+    const parseBursaryDeadline = value => {
+        const match = value.trim().match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/i);
+        if (!match) return null;
+
+        const day = Number(match[1]);
+        const month = bursaryMonthNumbers[match[2].toLowerCase()];
+        const year = Number(match[3]);
+        if (month === undefined) return null;
+
+        const date = new Date(year, month, day);
+        if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+            return null;
+        }
+
+        date.setHours(0, 0, 0, 0);
+        return date;
+    };
+
+    const updateDeadlineAlert = async () => {
+        try {
+            const response = await fetch("bursaries.html", { cache: "no-store" });
+            if (!response.ok) throw new Error("Bursary page could not be loaded");
+
+            const bursaryPage = new DOMParser().parseFromString(await response.text(), "text/html");
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const upcoming = Array.from(bursaryPage.querySelectorAll(".bursary-card"))
+                .map(card => {
+                    const name = card.querySelector("h3")?.textContent.trim();
+                    const dateText = card.querySelector(".fa-calendar-days")?.closest("span")?.textContent.trim();
+                    const date = dateText ? parseBursaryDeadline(dateText) : null;
+                    return name && date ? { name, date } : null;
+                })
+                .filter(bursary => bursary && bursary.date >= today)
+                .sort((first, second) => first.date - second.date || first.name.localeCompare(second.name));
+
+            if (!upcoming.length || !deadlineAlert.isConnected) return;
+
+            const nearestTime = upcoming[0].date.getTime();
+            const nearestBursaries = upcoming.filter(bursary => bursary.date.getTime() === nearestTime);
+            const formattedDate = upcoming[0].date.toLocaleDateString("en-ZA", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+            const title = deadlineAlert.querySelector(".deadline-alert-title");
+            const summary = deadlineAlert.querySelector(".deadline-alert-summary");
+            const list = deadlineAlert.querySelector(".deadline-alert-list");
+
+            if (nearestBursaries.length === 1) {
+                title.textContent = nearestBursaries[0].name;
+                summary.textContent = `Applications close ${formattedDate}.`;
+                list.hidden = true;
+            } else {
+                title.textContent = `${nearestBursaries.length} bursaries close on ${formattedDate}`;
+                summary.textContent = "These opportunities share the nearest application deadline:";
+                list.replaceChildren(...nearestBursaries.map(bursary => {
+                    const item = document.createElement("li");
+                    item.textContent = bursary.name;
+                    return item;
+                }));
+                list.hidden = false;
+            }
+
+            deadlineAlert.hidden = false;
+        } catch (error) {
+            console.warn("The bursary deadline notice could not be updated.", error);
+        }
+    };
+
+    updateDeadlineAlert();
 }
 
 // =========================================
