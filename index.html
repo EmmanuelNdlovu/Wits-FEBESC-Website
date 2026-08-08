@@ -12,12 +12,12 @@
   <link rel="canonical" href="https://witsfebesc.co.za/" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/images/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
-  <link rel="shortcut icon" href="/assets/images/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="shortcut icon" href="assets/images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="MyWebSite" />
-  <link rel="manifest" href="/assets/images/site.webmanifest" />
+  <link rel="manifest" href="assets/images/site.webmanifest" />
 
   <!-- Social Sharing (Open Graph) -->
   <meta property="og:title" content="Wits FEBE Students' Council" />
@@ -35,7 +35,7 @@
 
 <body>
   <header>
-    <img src="assets/images/Student-Council.png" alt="Student-Council" style="height: 80px; width: 200px;" />
+    <img src="assets/images/EBESC-LOGO.jpeg" alt="Faculty of Engineering and the Built Environment Student Council logo" class="site-logo" />
     <h1>Wits FEBE Students' Council</h1>
 
     <button class="menu-toggle" aria-label="Toggle navigation">
@@ -54,21 +54,17 @@
     </nav>
   </header>
 
-<!-- Announcement Bar -->
-<section class="announcement-bar">
-
-    <i class="fas fa-bullhorn"></i>
-
-    <span>
-        Applications for the Hatch Bursary Programme 2026 are now open!
-        Deadline: 30 September 2026
-    </span>
-
-    <a href="bursaries.html">
-        Learn More →
-    </a>
-
-</section>
+<!-- Closing-date alert -->
+<aside class="deadline-alert" role="status" aria-label="Application deadline notice">
+    <button class="deadline-alert-close" type="button" aria-label="Dismiss application deadline notice"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    <div class="deadline-alert-icon"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></div>
+    <div>
+        <p class="deadline-alert-label">Closing soon</p>
+        <strong>Hatch Bursary Programme</strong>
+        <p>Applications close 30 September 2026.</p>
+        <a href="bursaries.html">View application details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+</aside>
 
 <!-- Hero -->
 <section class="hero">
@@ -125,7 +121,7 @@
             </a>
 
             <a href="#events" class="btn-secondary">
-                Upcoming Events
+                Explore Our Events
             </a>
 
         </div>
@@ -237,8 +233,8 @@
 </div>
 
 <div class="stat-card">
-    <div class="stat-number" data-target="20">0</div>
-    <div class="stat-label">Leadership & Faculty Events</div>
+    <div class="stat-number" data-target="50">0</div>
+    <div class="stat-label">School Events & Initiatives</div>
 </div>
         </div>
 
@@ -260,64 +256,101 @@ environment student to thrive academically, professionally, and socially.
     </p>
 </section>
 
-    <section id="events" class="events-section fade-in">
-    
-  <h2>Faculty Events</h2>
-  <div class="events-grid">
-    <a href="events/bootcamp.html" class="event-card">
-      <div class="poster-container">
-        <img src="assets/images/events/Bootcamp.jpg" 
-        alt="EBE Council Leadership Training Bootcamp 2025">
-        
-        <video class="event-video" muted loop autoplay playsinline>
-          <source src="assets/images/events/BootcampVid2.mp4" type="video/mp4">
-        </video>
+    <section id="events" class="events-section fade-in" aria-labelledby="events-heading">
+      <p class="section-kicker">Our year in action</p>
+      <h2 id="events-heading">FEBESC Events Timeline</h2>
+      <p class="section-intro">Explore FEBESC's recurring leadership, community and industry events. Select an event to view its editions by year.</p>
+
+      <div class="event-timeline">
+        <article class="timeline-event">
+          <div class="timeline-date"><span>Mar</span>Leadership</div>
+          <a href="events/event-series.html?event=bootcamp" class="timeline-content">
+            <img src="assets/images/events/Bootcamp.jpg" alt="Leadership Training Bootcamp poster">
+            <div>
+              <p class="event-type">Leadership development</p>
+              <h3>EBE Council Leadership Training Bootcamp</h3>
+              <p>A two-day programme equipping school council leaders to serve, collaborate and lead across the faculty.</p>
+              <span class="timeline-link">Explore yearly editions <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="timeline-event">
+          <div class="timeline-date"><span>Aug</span>Community</div>
+          <a href="events/event-series.html?event=sports" class="timeline-content">
+            <img src="assets/images/events/EBESportsDay.jpg" alt="EBE Sports Festival poster">
+            <div>
+              <p class="event-type">Student life</p>
+              <h3>EBE Sports Festival</h3>
+              <p>A faculty-wide celebration of teamwork, wellbeing and friendly competition between the seven schools.</p>
+              <span class="timeline-link">Explore yearly editions <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="timeline-event">
+          <div class="timeline-date"><span>Aug</span>Inclusion</div>
+          <a href="events/event-series.html?event=womens-day" class="timeline-content">
+            <img src="assets/images/events/EBEWOMENDAY.jpg" alt="EBE Women's Day Celebration poster">
+            <div>
+              <p class="event-type">Community &amp; inclusion</p>
+              <h3>EBE Women's Day Celebration</h3>
+              <p>Celebrating women across engineering and the built environment through connection, recognition and dialogue.</p>
+              <span class="timeline-link">Explore yearly editions <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="timeline-event">
+          <div class="timeline-date"><span>Sep</span>Industry</div>
+          <a href="events/event-series.html?event=energy-indaba" class="timeline-content">
+            <img src="assets/images/events/EBESCENERGYIND.jpg" alt="Wits Energy Indaba poster">
+            <div>
+              <p class="event-type">Industry engagement</p>
+              <h3>Wits Energy Indaba</h3>
+              <p>Bringing students, academics and industry voices together to explore the future of energy in South Africa.</p>
+              <span class="timeline-link">Explore yearly editions <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </article>
       </div>
-      <h3>EBE Council Leadership Training Bootcamp 2025</h3>
-    </a>
+    </section>
 
-    <a href="events/sports-festival.html" class="event-card">
-      <div class="poster-container">
-        <img src="assets/images/events/EBESportsDay.jpg"
-        alt="EBE Sports Festival">
+    <section id="schools" class="schools-section fade-in" aria-labelledby="schools-heading">
+      <p class="section-kicker">Seven schools, one faculty</p>
+      <h2 id="schools-heading">Meet Your School Councils</h2>
+      <p class="section-intro">Explore more than 50 planned initiatives across the submitted school programmes, including each council's purpose, leadership, event months and Instagram page.</p>
 
-        <video class="event-video" muted loop autoplay playsinline>
-          <source src="assets/images/events/EBESportsDayVid.mp4" type="video/mp4">
-        </video>
+      <div class="schools-grid">
+        <button class="school-card" data-school="soap" aria-haspopup="dialog"><img src="assets/images/Schools/SOAP.jpg" alt=""><span>Architecture &amp; Planning</span><small>SOAPSC · 11 initiatives</small></button>
+        <button class="school-card" data-school="civil" aria-haspopup="dialog"><img src="assets/images/Schools/Civil.jpg" alt=""><span>Civil &amp; Environmental Engineering</span><small>CESC · Approved POA</small></button>
+        <button class="school-card" data-school="chmt" aria-haspopup="dialog"><img src="assets/images/Schools/CHMT.jpg" alt=""><span>Chemical &amp; Metallurgical Engineering</span><small>CHEMETSC · 15 initiatives</small></button>
+        <button class="school-card" data-school="cem" aria-haspopup="dialog"><img src="assets/images/Schools/CEM.jpg" alt=""><span>Construction Economics &amp; Management</span><small>CEMSC · 12 initiatives</small></button>
+        <button class="school-card" data-school="eie" aria-haspopup="dialog"><img src="assets/images/Schools/EIE.png" alt=""><span>Electrical &amp; Information Engineering</span><small>EIESC · 14 initiatives</small></button>
+        <button class="school-card" data-school="mia" aria-haspopup="dialog"><img src="assets/images/Schools/MIA.jpg" alt=""><span>Mechanical, Industrial &amp; Aeronautical Engineering</span><small>MIASC · 7 initiatives</small></button>
+        <button class="school-card" data-school="mining" aria-haspopup="dialog"><img src="assets/images/Schools/Mining.jpg" alt=""><span>Mining Engineering</span><small>MESC · Approved POA</small></button>
       </div>
-      <h3>EBE Sports Festival</h3>
-    </a>
-
-    <a href="events/womens-day.html" class="event-card">
-      <div class="poster-container">
-        <img src="assets/images/events/EBEWOMENDAY.jpg" 
-        alt="EBE Women's Day Celebration">
-
-        <video class="event-video" muted loop autoplay playsinline>
-          <source src="assets/images/events/EBEWomenDayVid.mp4" type="video/mp4">
-        </video>
-      </div>
-      <h3>EBE Women's Day Celebration</h3>
-    </a>
-
-    <a href="events/energy-indaba.html" class="event-card">
-  <div class="poster-container">
-    
-    <img src="assets/images/events/EBESCENERGYIND.jpg"
-         alt="EBESC Presents Wits Energy Indaba">
-
-    <video class="event-video" muted loop autoplay playsinline>
-      <source src="assets/images/events/EnergyIndVid.mp4" type="video/mp4">
-    </video>
-
-  </div>
-
-  <h3>EBESC Presents Wits Energy Indaba</h3>
-</a>
-
-  </div>
-</section>
+    </section>
   </main>
+
+  <dialog id="school-dialog" class="school-dialog" aria-labelledby="school-dialog-title">
+    <button class="school-dialog-close" type="button" aria-label="Close school information"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    <div class="school-dialog-heading">
+      <img id="school-dialog-logo" src="" alt="">
+      <div><p id="school-dialog-code" class="section-kicker"></p><h2 id="school-dialog-title"></h2></div>
+    </div>
+    <div class="school-dialog-body">
+      <div><h3>Council overview</h3><p id="school-dialog-history"></p></div>
+      <div class="school-leadership"><h3>2025/26 leadership</h3><p id="school-dialog-member"></p><p id="school-dialog-febesc"></p></div>
+    </div>
+    <section class="school-events" aria-labelledby="school-events-heading">
+      <h3 id="school-events-heading">Programme of Action</h3>
+      <p class="school-events-intro">Planned events and initiatives from the school council's submitted programme.</p>
+      <div id="school-dialog-events" class="school-events-list"></div>
+      <p class="schedule-disclaimer"><i class="fas fa-circle-info" aria-hidden="true"></i> Event dates, months and formats may change based on each school's academic calendar, approvals, resources and operational needs. Follow the school council on Instagram for confirmed updates.</p>
+    </section>
+    <a id="school-dialog-social" class="btn-primary" href="#" target="_blank" rel="noopener">Visit council Instagram <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </dialog>
 
   <div id="videoModal" class="video-modal">
   <span class="close-btn" onclick="closeVideo()">×</span>
@@ -325,7 +358,8 @@ environment student to thrive academically, professionally, and socially.
 </div>
 
   <footer>
-    <p>&copy; 2025 FEBE Students' Council. All rights reserved.</p>
+    <p>&copy; 2026 FEBE Students' Council. All rights reserved.</p>
+    <a class="footer-social" href="https://www.instagram.com/wits_ebesc/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Follow Wits FEBESC</a>
   </footer>
 
   <script src="assets/js/script.js"></script>

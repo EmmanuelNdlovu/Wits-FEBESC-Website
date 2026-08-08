@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FEBESC Event Editions</title>
+  <meta name="description" content="Explore FEBESC events and their yearly editions.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="series-page">
+  <header class="scrolled">
+    <img src="../assets/images/EBESC-LOGO.jpeg" alt="Faculty of Engineering and the Built Environment Student Council logo" class="site-logo">
+    <h1>Wits FEBE Students' Council</h1>
+    <button class="menu-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../bursaries.html">Bursaries</a></li>
+        <li><a href="../graduate_programmes.html">Graduate Programmes</a></li>
+        <li><a href="../vacation_work.html">Vacation Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="event-series-main">
+    <a class="series-back" href="../index.html#events"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to event timeline</a>
+    <section class="series-hero">
+      <div>
+        <p id="series-type" class="section-kicker"></p>
+        <h2 id="series-title">FEBESC Event</h2>
+        <p id="series-description"></p>
+      </div>
+      <img id="series-image" src="" alt="">
+    </section>
+
+    <section class="series-editions-section" aria-labelledby="editions-heading">
+      <p class="section-kicker">Event archive</p>
+      <h2 id="editions-heading">Choose an Edition</h2>
+      <p>Select a year to see the information, media and programme available for that edition.</p>
+      <div id="series-editions" class="series-editions"></div>
+      <article id="edition-detail" class="edition-detail" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FEBE Students' Council. All rights reserved.</p>
+    <a class="footer-social" href="https://www.instagram.com/wits_ebesc/" target="_blank" rel="noopener"><i class="fab fa-instagram" aria-hidden="true"></i> Follow Wits FEBESC</a>
+  </footer>
+
+  <script src="../assets/js/script.js"></script>
+  <script src="../assets/js/event-series.js"></script>
+</body>
+</html>

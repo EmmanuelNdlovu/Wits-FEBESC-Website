@@ -1,0 +1,79 @@
+const eventSeries = {
+    bootcamp: {
+        type: "Leadership development",
+        title: "EBE Council Leadership Training Bootcamp",
+        description: "An annual leadership programme strengthening strategy, ethical governance, teamwork and collaboration across FEBE school councils.",
+        image: "../assets/images/events/Bootcamp.jpg",
+        editions: [
+            { year: "2025", month: "March", status: "Completed", summary: "The first faculty-wide school-council leadership bootcamp brought FEBE student leaders together for strategic planning, team building and values-led governance.", link: "bootcamp.html" },
+            { year: "2026", month: "January / February", status: "Planned", summary: "The next strategic planning bootcamp is included in the EIE plan of action. The final faculty programme, venue and media will be published after confirmation." }
+        ]
+    },
+    sports: {
+        type: "Student life",
+        title: "EBE Sports Festival",
+        description: "A faculty-wide celebration of teamwork, wellness, school spirit and friendly competition across the seven schools.",
+        image: "../assets/images/events/EBESportsDay.jpg",
+        editions: [
+            { year: "2025", month: "August", status: "Completed", summary: "The 2025 festival brought students together through competitive and recreational sporting activities, strengthening connections across FEBE.", link: "sports-festival.html" },
+            { year: "2026", month: "To be confirmed", status: "Planning", summary: "The 2026 faculty edition is awaiting an approved programme. Confirmed activities and media will be added here when released." }
+        ]
+    },
+    "womens-day": {
+        type: "Community & inclusion",
+        title: "EBE Women's Day Celebration",
+        description: "A platform celebrating women in engineering and the built environment through recognition, dialogue and community.",
+        image: "../assets/images/events/EBEWOMENDAY.jpg",
+        editions: [
+            { year: "2025", month: "August", status: "Completed", summary: "The 2025 celebration recognised the contribution and experience of women across FEBE and created space for connection and conversation.", link: "womens-day.html" },
+            { year: "2026", month: "To be confirmed", status: "Planning", summary: "The 2026 programme has not yet been confirmed. Speakers, activities and event media will be added once approved." }
+        ]
+    },
+    "energy-indaba": {
+        type: "Industry engagement",
+        title: "Wits Energy Indaba",
+        description: "Connecting students, academics and industry voices to explore South Africa's evolving energy landscape.",
+        image: "../assets/images/events/EBESCENERGYIND.jpg",
+        editions: [
+            { year: "2025", month: "September", status: "Completed", summary: "The 2025 Indaba created a multidisciplinary platform for energy dialogue, professional exposure and engagement with industry perspectives.", link: "energy-indaba.html" },
+            { year: "2026", month: "To be confirmed", status: "Planning", summary: "The next edition is awaiting confirmation. Its theme, contributors and programme will be published here when available." }
+        ]
+    }
+};
+
+const requestedEvent = new URLSearchParams(window.location.search).get("event");
+const series = eventSeries[requestedEvent] || eventSeries.bootcamp;
+
+document.title = `${series.title} | FEBESC Event Editions`;
+document.getElementById("series-type").textContent = series.type;
+document.getElementById("series-title").textContent = series.title;
+document.getElementById("series-description").textContent = series.description;
+
+const seriesImage = document.getElementById("series-image");
+seriesImage.src = series.image;
+seriesImage.alt = `${series.title} poster`;
+
+const editionButtons = document.getElementById("series-editions");
+const editionDetail = document.getElementById("edition-detail");
+
+function showEdition(edition, button) {
+    document.querySelectorAll(".edition-button").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    editionDetail.innerHTML = `
+        <p class="section-kicker">${edition.status}</p>
+        <h3>${series.title} ${edition.year}</h3>
+        <p class="edition-month"><i class="far fa-calendar" aria-hidden="true"></i> ${edition.month}</p>
+        <p>${edition.summary}</p>
+        ${edition.link ? `<a class="btn-primary" href="${edition.link}">Open the full ${edition.year} event page <i class="fas fa-arrow-right" aria-hidden="true"></i></a>` : `<p class="edition-pending"><i class="fas fa-circle-info" aria-hidden="true"></i> Detailed content will be added after the programme is officially confirmed.</p>`}
+    `;
+}
+
+series.editions.forEach((edition, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "edition-button";
+    button.innerHTML = `<strong>${edition.year}</strong><span>${edition.month}</span><small>${edition.status}</small>`;
+    button.addEventListener("click", () => showEdition(edition, button));
+    editionButtons.appendChild(button);
+    if (index === 0) showEdition(edition, button);
+});
