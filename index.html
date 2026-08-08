@@ -55,13 +55,14 @@
   </header>
 
 <!-- Closing-date alert -->
-<aside class="deadline-alert" role="status" aria-label="Application deadline notice">
+<aside class="deadline-alert" role="status" aria-live="polite" aria-label="Application deadline notice" hidden>
     <button class="deadline-alert-close" type="button" aria-label="Dismiss application deadline notice"><i class="fas fa-xmark" aria-hidden="true"></i></button>
     <div class="deadline-alert-icon"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></div>
     <div>
         <p class="deadline-alert-label">Closing soon</p>
-        <strong>Hatch Bursary Programme</strong>
-        <p>Applications close 30 September 2026.</p>
+        <strong class="deadline-alert-title"></strong>
+        <p class="deadline-alert-summary"></p>
+        <ul class="deadline-alert-list" aria-label="Bursaries sharing this closing date"></ul>
         <a href="bursaries.html">View application details <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
 </aside>

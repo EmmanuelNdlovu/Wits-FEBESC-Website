@@ -419,6 +419,10 @@ footer{
     animation:deadline-arrive .4s ease-out;
 }
 
+.deadline-alert[hidden]{
+    display:none;
+}
+
 @keyframes deadline-arrive{
     from{opacity:0; transform:translateY(18px)}
     to{opacity:1; transform:none}
@@ -453,6 +457,18 @@ footer{
     margin:.1rem 0 .45rem;
     color:rgba(255,255,255,.88);
     font-size:.82rem;
+}
+
+.deadline-alert-list{
+    margin:.15rem 0 .55rem;
+    padding-left:1.1rem;
+    color:rgba(255,255,255,.94);
+    font-size:.78rem;
+    line-height:1.35;
+}
+
+.deadline-alert-list li + li{
+    margin-top:.15rem;
 }
 
 .deadline-alert a{
