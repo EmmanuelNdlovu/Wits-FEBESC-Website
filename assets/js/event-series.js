@@ -20,7 +20,21 @@ const eventSeries = {
                 ],
                 link: "bootcamp.html"
             },
-            { year: "2026", month: "January / February", status: "Planned", summary: "The next strategic planning bootcamp is included in the EIE plan of action. The final faculty programme, venue and media will be published after confirmation." }
+            {
+                year: "2026",
+                month: "March",
+                status: "Completed",
+                summary: "The second annual bootcamp united leaders from all seven EBE school councils for faculty-wide strategic planning, student-support development, leadership reflection and team building.",
+                image: "../assets/images/events/bootcamp-2026/cover-photo.jpg",
+                imageAlt: "EBE school-council leaders taking part in the 2026 leadership bootcamp",
+                highlights: [
+                    "Faculty-wide strategic planning across seven school councils",
+                    "Leadership legacy, collaboration and impact",
+                    "Student wellbeing and the L.I.S.T.E.N support framework",
+                    "Outdoor team-building and relationship development"
+                ],
+                link: "bootcamp-2026.html"
+            }
         ]
     },
     sports: {
